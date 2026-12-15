@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Happy Birthday 💗</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+        
+        html,
+        body {
+            margin: 0;
+            width: 100%;
+            min-height: 100%;
+            font-family: Arial, sans-serif
+        }
+        
+        body {
+            background: #080914;
+            color: #fff;
+            overflow-x: hidden
+        }
+        
+        .page {
+            display: none;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            padding: 28px 5vw
+        }
+        
+        .page.active {
+            display: flex
+        }
+        
+        #countdown {
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #070711
+        }
+        
+        #count {
+            font-size: clamp(100px, 24vw, 230px);
+            font-weight: 800;
+            letter-spacing: -10px;
+            text-shadow: 0 0 25px #fff, 0 0 60px #a8baff;
+            animation: glow 1s infinite alternate
+        }
+        
+        @keyframes glow {
+            to {
+                transform: scale(1.07);
+                text-shadow: 0 0 40px #fff, 0 0 90px #91a7ff
+            }
+        }
+        
+        #countdown p {
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: #cbd0ff
+        }
+        
+        #home {
+            background: #fff;
+            color: #222;
+            align-items: center;
+            justify-content: center
+        }
+        
+        .home-wrap {
+            width: min(1100px, 100%);
+            min-height: 80vh;
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            align-items: center;
+            gap: 20px
+        }
+        
+        .home-title {
+            z-index: 2
+        }
+        
+        .home-title h1 {
+            font-family: Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(38px, 6vw, 68px);
+            line-height: .95;
+            margin: 0;
+            color: #29232b
+        }
+        
+        .home-title h1 span {
+            color: #db75a4
+        }
+        
+        .home-title p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 20px 0
+        }
+        
+        .enter {
+            border: 0;
+            background: #25212b;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 3px;
+            cursor: pointer;
+            letter-spacing: 1px
+        }
+        
+        .spiral {
+            height: min(72vh, 650px);
+            position: relative;
+            min-width: 0
+        }
+        
+        .spiral img {
+            position: absolute;
+            width: clamp(65px, 10vw, 112px);
+            height: clamp(78px, 12vw, 135px);
+            object-fit: cover;
+            padding: 5px 5px 17px;
+            background: #fff;
+            box-shadow: 0 4px 16px #0003;
+            cursor: pointer;
+            transition: .35s
+        }
+        
+        .spiral img:hover {
+            transform: scale(1.25) rotate(0deg)!important;
+            z-index: 5
+        }
+        
+        #polaroids {
+            background: #f5eef2;
+            color: #24202b;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            isolation: isolate;
+            padding: 0;
+            min-height: 100vh
+        }
+        /* Full-screen memory collage background */
+        
+        #polaroids::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: linear-gradient( to bottom, rgba(255, 255, 255, .96) 0%, rgba(255, 255, 255, .82) 17%, rgba(255, 255, 255, .12) 34%, rgba(255, 255, 255, .08) 78%, rgba(255, 255, 255, .65) 100%)
+        }
+        
+        .sectionhead {
+            position: absolute;
+            top: 5vh;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 3;
+            padding: 12px 18px 16px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, .78), rgba(255, 255, 255, .30), transparent);
+            pointer-events: none
+        }
+        
+        .sectionhead h2 {
+            font: 42px Georgia, serif;
+            margin: 0 0 8px
+        }
+        
+        .sectionhead p {
+            color: #766d79;
+            font-size: 13px
+        }
+        
+        .scatter {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            min-height: 100vh;
+            margin: 0;
+            z-index: 1;
+            overflow: hidden
+        }
+        
+        .scatter img {
+            position: absolute;
+            width: clamp(85px, 13vw, 145px);
+            height: clamp(110px, 17vw, 180px);
+            padding: 7px 7px 25px;
+            background: white;
+            box-shadow: 0 8px 22px #0003;
+            object-fit: cover;
+            cursor: pointer;
+            transition: .3s
+        }
+        
+        .scatter img:hover {
+            z-index: 10;
+            transform: scale(1.15) rotate(0deg)!important
+        }
+        
+        #polaroids .navrow {
+            position: absolute;
+            left: 0;
+            bottom: max(18px, env(safe-area-inset-bottom));
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            z-index: 4
+        }
+        
+        .navrow {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            z-index: 4
+        }
+        
+        .btn {
+            border: 0;
+            background: #29232f;
+            color: white;
+            padding: 12px 18px;
+            cursor: pointer;
+            border-radius: 3px
+        }
+        
+        .btn.light {
+            background: #ffffffcc;
+            color: #28212c;
+            border: 1px solid #bbb
+        }
+        
+        #book {
+            background: #090912;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column
+        }
+        
+        .book {
+            width: min(760px, 92vw);
+            height: min(62vh, 520px);
+            min-height: 330px;
+            display: flex;
+            perspective: 1400px;
+            filter: drop-shadow(0 18px 30px #000)
+        }
+        
+        .bookpage {
+            width: 50%;
+            height: 100%;
+            background: #fff5ec;
+            color: #41323b;
+            padding: 18px;
+            position: relative;
+            overflow: hidden
+        }
+        
+        .bookpage:first-child {
+            border-radius: 8px 0 0 8px;
+            transform: rotateY(5deg);
+            transform-origin: right
+        }
+        
+        .bookpage:last-child {
+            border-radius: 0 8px 8px 0;
+            transform: rotateY(-5deg);
+            transform-origin: left
+        }
+        
+        .bookpage h3 {
+            font: clamp(17px, 3vw, 27px) Georgia, serif;
+            text-align: center;
+            color: #a84c78
+        }
+        
+        .bookpage p {
+            font: 12px/1.5 Georgia, serif;
+            text-align: center
+        }
+        
+        .bookpage img {
+            width: 42%;
+            height: 42%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 3px 10px #0003;
+            margin: 3%;
+            transform: rotate(-4deg)
+        }
+        
+        .bookpage img:nth-of-type(even) {
+            transform: rotate(5deg)
+        }
+        
+        #stars {
+            background: radial-gradient(ellipse at center, #12142c, #02030a 80%);
+            align-items: center;
+            justify-content: center;
+            flex-direction: column
+        }
+        
+        #stars:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(white 1px, transparent 1px), radial-gradient(#a9baff 1px, transparent 1px);
+            background-size: 53px 53px, 91px 91px;
+            background-position: 0 0, 20px 30px;
+            opacity: .5
+        }
+        
+        .floatfield {
+            position: absolute;
+            inset: 0
+        }
+        
+        .floatfield img {
+            position: absolute;
+            width: clamp(65px, 10vw, 110px);
+            height: clamp(80px, 12vw, 135px);
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 0 25px #9bb5ff77;
+            animation: float 5s ease-in-out infinite alternate
+        }
+        
+        @keyframes float {
+            to {
+                transform: translateY(-28px) rotate(9deg)
+            }
+        }
+        
+        #stars h2 {
+            z-index: 2;
+            font: clamp(30px, 6vw, 55px) Georgia, serif;
+            text-shadow: 0 0 20px #9cb8ff
+        }
+        
+        #chat {
+            background: linear-gradient(120deg, #ed397e, #8d63d8 55%, #3d75c9);
+            align-items: center;
+            justify-content: center
+        }
+        
+        .phone {
+            width: min(340px, 88vw);
+            height: min(680px, 85vh);
+            min-height: 490px;
+            background: #090a12;
+            border: 8px solid #252530;
+            border-radius: 38px;
+            padding: 18px 14px;
+            box-shadow: 0 20px 70px #0008;
+            display: flex;
+            flex-direction: column
+        }
+        
+        .status {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #ddd;
+            padding: 2px 8px 15px
+        }
+        
+        .chathead {
+            text-align: center;
+            border-bottom: 1px solid #ffffff22;
+            padding: 8px 0 16px;
+            font-size: 14px
+        }
+        
+        .chathead b {
+            display: block;
+            font-size: 17px;
+            margin-bottom: 5px
+        }
+        
+        .chatbody {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 12px;
+            padding: 20px 4px
+        }
+        
+        .bubble {
+            max-width: 85%;
+            padding: 12px 14px;
+            border-radius: 17px;
+            font-size: 13px;
+            line-height: 1.5
+        }
+        
+        .left {
+            background: #292a36;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px
+        }
+        
+        .right {
+            background: #e9ad49;
+            color: #241b12;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px
+        }
+        
+        .chatinput {
+            border-top: 1px solid #ffffff22;
+            padding: 12px 4px 3px;
+            color: #888;
+            font-size: 12px
+        }
+        
+        .music {
+            position: fixed;
+            bottom: 12px;
+            right: 12px;
+            z-index: 30;
+            background: #161625e8;
+            padding: 8px;
+            border-radius: 25px;
+            display: flex;
+            gap: 7px;
+            align-items: center;
+            font-size: 11px
+        }
+        
+        .music button,
+        .music label {
+            background: #e8a6cb;
+            color: #251523;
+            border: 0;
+            padding: 9px 12px;
+            border-radius: 20px;
+            cursor: pointer
+        }
+        
+        #song {
+            display: none
+        }
+        
+        #photos {
+            display: none
+        }
+        
+        .hint {
+            font-size: 11px;
+            opacity: .7;
+            text-align: center;
+            margin: 8px
+        }
+        
+        @media(max-width:650px) {
+            .home-wrap {
+                grid-template-columns: 1fr;
+                gap: 0
+            }
+            .home-title {
+                text-align: center;
+                padding-top: 15px
+            }
+            .home-title h1 {
+                font-size: 43px
+            }
+            .home-title p {
+                margin: 10px
+            }
+            .spiral {
+                height: 55vh
+            }
+            .book {
+                height: 55vh;
+                min-height: 300px
+            }
+            .bookpage {
+                padding: 9px
+            }
+            .bookpage img {
+                width: 43%;
+                height: 32%;
+                margin: 2%
+            }
+            .sectionhead h2 {
+                font-size: 32px
+            }
+            #polaroids .sectionhead {
+                top: 4vh;
+                padding: 10px 12px 14px
+            }
+            #polaroids .sectionhead h2 {
+                font-size: clamp(25px, 7vw, 32px)
+            }
+            #polaroids .scatter {
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                min-height: 100vh
+            }
+            #polaroids .scatter img {
+                width: clamp(68px, 22vw, 112px);
+                height: clamp(88px, 29vw, 138px);
+                padding: 5px 5px 18px
+            }
+            #polaroids .navrow {
+                bottom: max(12px, env(safe-area-inset-bottom));
+                padding: 0 10px
+            }
+        }
+        
+        #book {
+            background: radial-gradient(ellipse at center, #292035, #080810 78%)
+        }
+        
+        .book {
+            width: min(900px, 94vw);
+            height: min(66vh, 560px);
+            min-height: 360px;
+            perspective: 1800px;
+            position: relative
+        }
+        
+        .book:after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 1%;
+            height: 98%;
+            width: 13px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #b98c70, #fff0d8 45%, #98705d);
+            z-index: 3;
+            opacity: .7
+        }
+        
+        .bookpage {
+            background: linear-gradient(100deg, #fff8e9, #f4e6d0);
+            padding: clamp(12px, 3vw, 30px);
+            box-shadow: inset 0 0 22px #8b5e4630
+        }
+        
+        .bookpage:first-child {
+            border-right: 1px solid #d9c2a4
+        }
+        
+        .bookpage h3 {
+            font-size: clamp(18px, 3vw, 29px);
+            margin: 8px 0 12px
+        }
+        
+        .bookpage p {
+            font-size: clamp(11px, 1.5vw, 14px);
+            line-height: 1.65
+        }
+        
+        #bookleft,
+        #bookright {
+            height: 57%;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-rows: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            align-content: stretch;
+            padding: 4px
+        }
+        
+        .bookpage img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+            max-width: none;
+            margin: 0;
+            padding: 5px;
+            object-fit: contain;
+            border: 5px solid #fff;
+            background: #fff;
+            box-shadow: 0 4px 14px #5c443533
+        }
+        
+        .bookpage.flip-out {
+            animation: pageFlipOut .42s ease both
+        }
+        
+        .bookpage.flip-in {
+            animation: pageFlipIn .58s cubic-bezier(.2, .7, .2, 1) both
+        }
+        
+        @keyframes pageFlipOut {
+            to {
+                opacity: .35;
+                transform: rotateY(-28deg) scale(.98)
+            }
+        }
+        
+        @keyframes pageFlipIn {
+            from {
+                opacity: .45;
+                transform: rotateY(24deg) scale(.98)
+            }
+            to {
+                opacity: 1;
+                transform: rotateY(7deg) scale(1)
+            }
+        }
+        
+        #bookStatus {
+            min-width: 105px;
+            text-align: center;
+            color: #f7dce9;
+            font-size: 13px
+        }
+        
+        .diary-note {
+            font: italic 13px/1.7 Georgia, serif;
+            color: #76556a;
+            text-align: center;
+            margin: 12px auto;
+            max-width: 95%
+        }
+        
+        #memories3d {
+            background: radial-gradient(ellipse at center, #25203d, #070710 75%);
+            align-items: center;
+            justify-content: center;
+            flex-direction: column
+        }
+        
+        #memories3d h2 {
+            font: clamp(28px, 5vw, 46px) Georgia, serif;
+            text-align: center;
+            color: #ffe5f2
+        }
+        
+        .scene {
+            width: min(88vw, 620px);
+            height: 360px;
+            perspective: 1000px;
+            display: grid;
+            place-items: center;
+            overflow: visible
+        }
+        
+        .carousel3d {
+            position: relative;
+            width: 140px;
+            height: 185px;
+            transform-style: preserve-3d;
+            transform-origin: center center;
+            animation: spinmemories 18s linear infinite;
+            will-change: transform
+        }
+        
+        .carousel3d img {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 140px;
+            height: 185px;
+            object-fit: cover;
+            border: 7px solid white;
+            border-bottom-width: 21px;
+            border-radius: 4px;
+            box-shadow: 0 12px 35px #0009;
+            backface-visibility: hidden
+        }
+        
+        @keyframes spinmemories {
+            from {
+                transform: rotateY(0)
+            }
+            to {
+                transform: rotateY(360deg)
+            }
+        }
+        
+        .carousel3d:hover {
+            animation-play-state: paused
+        }
+        
+        #letter {
+            background: radial-gradient(ellipse at center, #2d2032, #08070d 80%);
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 24px
+        }
+        
+        .letter-paper {
+            width: min(680px, 92vw);
+            max-height: 78vh;
+            overflow: auto;
+            background: linear-gradient(135deg, #fffaf0, #f3e3d2);
+            color: #49313b;
+            padding: clamp(22px, 5vw, 48px);
+            border-radius: 4px;
+            box-shadow: 0 20px 65px #0009;
+            transform: rotate(-1deg);
+            position: relative
+        }
+        
+        .letter-paper:before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid #d8b9a8;
+            pointer-events: none
+        }
+        
+        .letter-paper h2 {
+            font: clamp(27px, 5vw, 42px) Georgia, serif;
+            text-align: center;
+            color: #a34f78;
+            margin: 4px 0 22px
+        }
+        
+        .letter-paper p {
+            font: clamp(13px, 2vw, 16px)/1.9 Georgia, serif;
+            white-space: pre-line
+        }
+        
+        .letter-sign {
+            text-align: right;
+            color: #a34f78;
+            font: italic 18px Georgia, serif;
+            margin-top: 22px
+        }
+        
+        .chatbody {
+            overflow-y: auto;
+            justify-content: flex-start
+        }
+        
+        .chatbody .bubble {
+            flex-shrink: 0
+        }
+        
+        @media(max-width:650px) {
+            .scene {
+                height: 300px
+            }
+            .carousel3d {
+                width: 135px;
+                height: 180px
+            }
+            .carousel3d img {
+                width: 135px;
+                height: 180px
+            }
+            .book {
+                height: 58vh
+            }
+            .bookpage p {
+                font-size: 10px
+            }
+            .bookpage img {
+                height: 28%
+            }
+        }
+        /* EXTRA 3D EXPERIENCE */
+        
+        .home-title {
+            perspective: 900px
+        }
+        
+        .birthday-3d {
+            transform-style: preserve-3d;
+            transform: rotateX(9deg) rotateY(-8deg);
+            text-shadow: 1px 1px 0 #d6a2bd, 2px 2px 0 #c98eac, 3px 3px 0 #b77b9a, 0 12px 24px #7a466455;
+            animation: title3d 4s ease-in-out infinite alternate;
+        }
+        
+        .birthday-3d span {
+            display: inline-block;
+            text-shadow: 1px 1px 0 #bd5d8b, 2px 2px 0 #a94c79, 3px 3px 0 #923b69, 0 10px 22px #c45c9366
+        }
+        
+        @keyframes title3d {
+            to {
+                transform: rotateX(-5deg) rotateY(8deg) translateY(-7px)
+            }
+        }
+        
+        #count {
+            transform-style: preserve-3d;
+            filter: drop-shadow(0 12px 0 #8b9bd7)
+        }
+        
+        .book {
+            transform-style: preserve-3d;
+            animation: bookArrive 1.5s cubic-bezier(.2, .8, .2, 1) both
+        }
+        
+        @keyframes bookArrive {
+            from {
+                transform: rotateX(24deg) rotateY(-13deg) translateY(35px) scale(.88);
+                opacity: 0
+            }
+            to {
+                transform: rotateX(0) rotateY(0) translateY(0) scale(1);
+                opacity: 1
+            }
+        }
+        
+        .bookpage {
+            transform-style: preserve-3d;
+            backface-visibility: visible;
+            transition: transform .8s cubic-bezier(.2, .7, .2, 1), box-shadow .8s
+        }
+        
+        .bookpage:first-child {
+            transform: rotateY(7deg);
+            transform-origin: right center
+        }
+        
+        .bookpage:last-child {
+            transform: rotateY(-7deg);
+            transform-origin: left center
+        }
+        
+        .book:hover .bookpage:first-child {
+            transform: rotateY(15deg) translateZ(8px)
+        }
+        
+        .book:hover .bookpage:last-child {
+            transform: rotateY(-15deg) translateZ(8px)
+        }
+        
+        .bookpage img {
+            transform: translateZ(18px) rotate(-4deg);
+            transition: transform .45s, box-shadow .45s
+        }
+        
+        .bookpage img:hover {
+            transform: translateZ(45px) scale(1.08) rotate(0);
+            box-shadow: 0 18px 30px #5c443566
+        }
+        
+        #stars {
+            perspective: 1200px
+        }
+        
+        .floatfield {
+            transform-style: preserve-3d;
+            perspective: 1000px
+        }
+        
+        .floatfield img {
+            transform-style: preserve-3d;
+            animation: float3d 6s ease-in-out infinite alternate;
+        }
+        
+        @keyframes float3d {
+            0% {
+                transform: translate3d(0, 10px, var(--depth, 0px)) rotateX(7deg) rotateY(-12deg) rotateZ(-5deg)
+            }
+            100% {
+                transform: translate3d(0, -34px, var(--depth, 0px)) rotateX(-8deg) rotateY(14deg) rotateZ(7deg)
+            }
+        }
+        
+        .carousel3d {
+            will-change: transform
+        }
+        
+        .carousel3d img {
+            backface-visibility: hidden;
+            transition: filter .4s, box-shadow .4s;
+        }
+        
+        .carousel3d img:hover {
+            filter: brightness(1.12);
+            box-shadow: 0 18px 45px #d6a6ff77
+        }
+        
+        .scene {
+            perspective: 1200px
+        }
+        
+        #memories3d h2 {
+            transform: perspective(600px) rotateX(12deg);
+            text-shadow: 0 2px 0 #b67b9c, 0 5px 0 #80516e, 0 12px 28px #ff9acb77;
+            animation: title3d 5s ease-in-out infinite alternate
+        }
+        
+        .letter-paper {
+            transform: perspective(1000px) rotateX(5deg) rotateY(-2deg) rotate(-1deg);
+            animation: letterReveal 1.2s ease both
+        }
+        
+        @keyframes letterReveal {
+            from {
+                opacity: 0;
+                transform: perspective(1000px) rotateX(35deg) translateY(45px) scale(.9)
+            }
+            to {
+                opacity: 1;
+                transform: perspective(1000px) rotateX(5deg) rotateY(-2deg) rotate(-1deg)
+            }
+        }
+        
+        @media(max-width:650px) {
+            .birthday-3d {
+                transform: rotateX(5deg) rotateY(-4deg)
+            }
+            .book:hover .bookpage:first-child {
+                transform: rotateY(8deg)
+            }
+            .book:hover .bookpage:last-child {
+                transform: rotateY(-8deg)
+            }
+        }
+        /* Two dedicated framed photos on the white welcome page */
+        
+        #home {
+            padding-bottom: 150px
+        }
+        
+        .home-feature-frames {
+            position: absolute;
+            bottom: 17px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: clamp(18px, 5vw, 55px);
+            width: min(520px, 90vw);
+            z-index: 8;
+            pointer-events: none
+        }
+        
+        .home-photo-frame {
+            pointer-events: auto;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: clamp(112px, 17vw, 158px);
+            height: clamp(142px, 21vw, 190px);
+            padding: 9px 9px 23px;
+            background: #fff;
+            border: 1px solid #eee;
+            box-shadow: 0 8px 22px #33233330;
+            cursor: pointer;
+            transform: rotate(-5deg);
+            transition: transform .35s, box-shadow .35s
+        }
+        
+        .home-photo-frame.frame-two {
+            transform: rotate(5deg) translateY(-8px)
+        }
+        
+        .home-photo-frame:hover {
+            transform: translateY(-9px) rotate(0) scale(1.04);
+            box-shadow: 0 15px 30px #33233345
+        }
+        
+        .home-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: linear-gradient(135deg, #f8eaf1, #e8e7f5);
+            display: block
+        }
+        
+        .home-photo-frame small {
+            position: absolute;
+            bottom: 6px;
+            color: #766b73;
+            font: 9px Georgia, serif;
+            letter-spacing: 1.3px
+        }
+        
+        .frame-plus {
+            position: absolute;
+            z-index: 2;
+            left: 50%;
+            top: 42%;
+            transform: translate(-50%, -50%);
+            font-size: 30px;
+            color: #b36c91;
+            background: #ffffffd9;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 2px 10px #0002
+        }
+        
+        .home-photo-frame:has(img[src]:not([src=""])) .frame-plus {
+            display: none
+        }
+        
+        .single-photo-input {
+            display: none
+        }
+        
+        @media(max-width:650px) {
+            #home {
+                padding-bottom: 145px
+            }
+            .home-wrap {
+                min-height: 68vh
+            }
+            .spiral {
+                height: 45vh
+            }
+            .home-feature-frames {
+                bottom: 12px;
+                gap: 22px
+            }
+            .home-photo-frame {
+                width: 112px;
+                height: 138px
+            }
+        }
+        /* Book pagination and 3D carousel refinements */
+        
+        #book .book-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+            z-index: 5
+        }
+        
+        #book .book-nav button:disabled {
+            opacity: .35;
+            cursor: not-allowed
+        }
+        
+        #book .bookpage {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        #book .bookpage h3 {
+            flex: 0 0 auto;
+        }
+        
+        #book .bookpage>p:not(.diary-note) {
+            margin: 2px 0 5px;
+        }
+        
+        #book .bookpage .diary-note {
+            margin: 4px auto;
+            font-size: clamp(9px, 1vw, 12px);
+        }
+        
+        #bookleft img:nth-child(2),
+        #bookright img:nth-child(2) {
+            transform: rotate(3deg);
+        }
+        
+        #bookleft img:nth-child(3),
+        #bookright img:nth-child(3) {
+            transform: rotate(-2deg);
+        }
+        
+        .scene {
+            overflow: visible;
+            transform-style: preserve-3d;
+        }
+        
+        .carousel3d {
+            transform-style: preserve-3d;
+        }
+        
+        @media(max-width:650px) {
+            #book .book {
+                width: 96vw;
+                height: 54vh;
+                min-height: 320px;
+            }
+            #book .bookpage {
+                padding: 8px 6px;
+            }
+            #book .bookpage h3 {
+                font-size: clamp(13px, 3.8vw, 18px);
+                margin: 5px 0;
+            }
+            #book .bookpage>p:not(.diary-note) {
+                font-size: 9px;
+                line-height: 1.25;
+            }
+            #bookleft,
+            #bookright {
+                height: 58%;
+                gap: 5px;
+                padding: 2px;
+            }
+            #book .bookpage img {
+                padding: 3px;
+                border-width: 3px;
+            }
+            #book .book-nav {
+                gap: 7px;
+                margin-top: 12px;
+            }
+            #book .book-nav .btn {
+                padding: 9px 11px;
+                font-size: 11px;
+            }
+            .scene {
+                width: 94vw;
+                height: 300px;
+            }
+            .carousel3d {
+                width: 110px;
+                height: 150px;
+            }
+            .carousel3d img {
+                width: 110px;
+                height: 150px;
+                border-width: 5px;
+                border-bottom-width: 17px;
+            }
+        }
+        /* Surprise opening screen */
+        
+        #surpriseGate {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 18px;
+            padding: 24px;
+            text-align: center;
+            color: #fff;
+            background: radial-gradient(circle at 50% 35%, rgba(210, 115, 164, .28), transparent 38%), linear-gradient(145deg, #090914, #21152b 55%, #090914);
+        }
+        
+        #surpriseGate h1 {
+            margin: 0;
+            font: clamp(32px, 7vw, 58px) Georgia, serif;
+            color: #ffe4f1;
+            text-shadow: 0 0 24px #e88dbb88;
+        }
+        
+        #surpriseGate p {
+            margin: 0 0 8px;
+            color: #ead5e4;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+        
+        #openSurprise {
+            border: 1px solid #ffd3e7;
+            border-radius: 999px;
+            padding: 15px 27px;
+            color: #321b2b;
+            background: linear-gradient(135deg, #ffe1ef, #eaa1c6);
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            cursor: pointer;
+            box-shadow: 0 8px 30px #e88dbb55;
+            animation: gatePulse 1.8s ease-in-out infinite alternate;
+        }
+        
+        #openSurprise:active {
+            transform: scale(.97);
+        }
+        
+        @keyframes gatePulse {
+            to {
+                box-shadow: 0 10px 42px #e88dbb99;
+            }
+        }
+        
+        #surpriseGate.hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="surpriseGate">
+        <div style="font-size:48px" aria-hidden="true">💗 ✨ 💗</div>
+        <h1>A Little Birthday Surprise</h1>
+        <p>A special moment, made just for you...</p>
+        <button id="openSurprise" type="button">Tap to Open Your Surprise ❤️</button>
+        <p style="font-size:11px;opacity:.75">Turn your sound on for the music 🎵</p>
+    </div>
+
+    <section id="countdown" class="page active">
+        <div>
+            <div id="count">20</div>
+            <p id="ageCaption">A NEW CHAPTER BEGINS ✨</p>
+        </div>
+    </section>
+
+    <section id="home" class="page">
+        <div class="home-wrap">
+            <div class="home-title">
+                <h1 class="birthday-3d">Happy<br>Birthday<br><span id="name1">Divyaaaa</span></h1>
+                <p>A little surprise made with love, just for you.</p>
+                <p class="hint" style="color:#8b7180">.</p><button class="enter" onclick="go('polaroids')">OPEN SURPRISE ♥</button></div>
+            <div class="spiral" id="spiral"></div>
+        </div>
+        <div class="home-feature-frames">
+            <label class="home-photo-frame frame-one" for="homePhoto1"><span class="frame-plus">＋</span><img id="homePreview1" alt="Your first special photo"><small>OUR MEMORY</small></label>
+            <label class="home-photo-frame frame-two" for="homePhoto2"><span class="frame-plus">＋</span><img id="homePreview2" alt="Your second special photo"><small>FAVOURITE MOMENT</small></label>
+        </div>
+        <input class="single-photo-input" id="homePhoto1" type="file" accept="image/*">
+        <input class="single-photo-input" id="homePhoto2" type="file" accept="image/*">
+    </section>
+
+    <section id="polaroids" class="page">
+        <div class="sectionhead">
+            <h2>Little moments, big memories</h2>
+            <p>Andham Thine Ammayi ♥</p>
+        </div>
+        <div class="scatter" id="scatter"></div>
+        <div class="navrow"><button class="btn" onclick="go('book')">Turn the page →</button></div>
+    </section>
+
+    <section id="book" class="page">
+        <div class="book">
+            <div class="bookpage">
+                <h3>Bueatyy...</h3>
+                <p>Some moments deserve to be kept forever…</p>
+                <div class="diary-note">A collection of little moments that became big memories…</div>
+                <div id="bookleft"></div>
+                <p class="diary-note">“The best memories are made with you.”</p>
+            </div>
+            <div class="bookpage">
+                <h3>Dear Birthday Bangaram ♥</h3>
+                <p>Every photograph holds a tiny piece of happiness. Keep these moments close, and remember how loved you are.</p>
+                <div id="bookright"></div>
+                <p class="diary-note">More memories, more laughter, more beautiful chapters ahead.</p>
+            </div>
+        </div>
+        <div class="book-nav">
+            <button class="btn light" id="bookPrev" onclick="changeBookSpread(-1)">← Previous</button>
+            <span id="bookStatus">Pages 1–2</span>
+            <button class="btn" id="bookNext" onclick="changeBookSpread(1)">Next →</button>
+
+            <button class="btn" onclick="go('stars')">Next surprise ✨</button>
+        </div>
+    </section>
+
+    <section id="stars" class="page">
+        <div class="floatfield" id="floatfield"></div>
+        <h2>You're my favourite memory ♥</h2>
+        <div class="navrow"><button class="btn" onclick="go('memories3d')">Spin our memories ✨</button></div>
+    </section>
+
+    <section id="memories3d" class="page">
+        <h2>Our memories, in every direction ✨</h2>
+        <p class="hint">Hover to pause the memories.</p>
+        <div class="scene">
+            <div class="carousel3d" id="carousel3d"></div>
+        </div>
+        <div class="navrow"><button class="btn" onclick="go('chat')">Read your messages →</button></div>
+    </section>
+
+    <section id="chat" class="page">
+        <div class="phone">
+            <div class="status"><span>9:41</span><span>●●● ▰</span></div>
+            <div class="chathead"><b id="name2">Divyaa 💗</b>birthday messages</div>
+            <div class="chatbody" id="chatbody">
+                <div class="bubble left">Hey you! Do you know how special today is? 👀</div>
+                <div class="bubble right">It's my birthdayyy! 🎂💗</div>
+                <div class="bubble left">And the world became a little brighter because you were born. ✨</div>
+                <div class="bubble right">Awww, you're making me smile! 🥹</div>
+                <div class="bubble left">I hope you never forget how loved, valued and appreciated you are for me. ❤️</div>
+                <div class="bubble right">Promise I'll keep this day in my heart. 🫶</div>
+                <div class="bubble left">May this year bring you peaceful days, big wins, silly laughs and dreams coming true. 🌷</div>
+                <div class="bubble right">Thank you for making my day magical! 💕</div>
+                <div class="bubble left">I Like youu 💕</div>
+                <div class="bubble left">One last little thing… I wrote you a letter. Open it? 💌</div>
+            </div>
+            <div class="chatinput">Message…　　　　　　　　　➤</div>
+            <div class="navrow" style="margin-top:14px"><button class="btn" onclick="go('letter')">Open your letter 💌</button></div>
+        </div>
+    </section>
+
+    <section id="letter" class="page">
+        <article class="letter-paper">
+            <h2>To My Dearest <span id="letterName">Divyaa</span> 💗</h2>
+            <p id="letterText">Happy Birthday, my favourite person. I hope you know how much happiness you bring just by being yourself. The little things you do, your smile, your laughter and all the memories we share mean more than words can explain. I wish you a year
+                filled with beautiful surprises, peaceful moments, endless love and every success your heart is working towards. Even on the difficult days, please remember that you are strong, special and never alone. Thank you for being you. If I could
+                make one wish for you, it would be that you see yourself through the eyes of the people who love you. Keep smiling, keep shining and keep making the world beautiful in your own way.I hope you get job this year. Happy Birthday once again.
+                May this be your happiest chapter yet. ❤️</p>
+            <div class="letter-sign">With lots of love,<br>Your Headach ✨</div>
+        </article>
+        <div class="navrow" style="margin-top:18px"><button class="btn" onclick="go('home')">Replay the surprise ↺</button></div>
+    </section>
+
+    <div class="music"><span id="songname">Birthday song</span><label for="song">♫ Choose song</label><input id="song" type="file" accept="audio/*"><button id="play" onclick="playSong()">▶</button><audio id="audio" loop></audio></div>
+    <input id="photos" type="file" accept="image/*" multiple>
+    <input id="folderPhotos" type="file" accept="image/*" webkitdirectory multiple style="display:none">
+    <script>
+        // EDIT THESE DETAILS
+        const BIRTHDAY_NAME = "Divyaa ";
+        const BIRTHDAY_WISH = "I hope this year brings you endless happiness, success and beautiful memories. You deserve the world. Stay happy and keep smiling! ❤️";
+        const AGE_FROM = 20; // age shown first, like the video
+        const AGE_TO = 21; // new age after the birthday animation
+        const AGE_HOLD_MS = 1800; // how long the first age stays on screen
+        // Put as many image filenames as you want in this array and place them inside photos/.
+        // Example: ["1.jpg","2.jpg","3.png","4.webp", ...]
+        const PHOTO_FILES = [
+            "divya/IMG_20261207_225526.jpg",
+            "divya/IMG_20261207_225611.jpg",
+            "divya/IMG_20261207_225705.jpg",
+            "divya/IMG_20261207_225735.jpg",
+            "divya/IMG_20261207_225901.jpg",
+            "divya/IMG_20261207_230001.jpg",
+            "divya/IMG_20261207_230053.jpg",
+            "divya/IMG_20261207_230124.jpg",
+            "divya/IMG_20261207_230253.jpg",
+            "divya/IMG_20261207_230311.jpg",
+            "divya/IMG_20261215_123857.jpg",
+            "divya/IMG_20261215_123919.jpg",
+            "divya/IMG_20261215_123946.jpg",
+            "divya/IMG_20261215_124026.jpg",
+            "divya/IMG_20261215_124047.jpg",
+            "divya/IMG_20261215_124113.jpg",
+            "divya/IMG_20261215_124135.jpg",
+            "divya/IMG_20261215_124153.jpg",
+            "divya/IMG_20261215_124207.jpg",
+            "divya/IMG_20261215_124220.jpg",
+            "divya/IMG_20261215_124237.jpg",
+            "divya/IMG_20261215_124251.jpg",
+            "divya/IMG_20261215_124313.jpg",
+            "divya/IMG_20261215_124327.jpg",
+            "divya/IMG_20261215_124342.jpg",
+            "divya/IMG_20261215_124357.jpg",
+            "divya/IMG_20261215_124412.jpg"
+        ];
+
+        document.getElementById("name1").textContent = BIRTHDAY_NAME;
+        document.getElementById("name2").textContent = BIRTHDAY_NAME + " 💗";
+        document.getElementById("letterName").textContent = BIRTHDAY_NAME;
+        let pics = [];
+        const seenPhotoKeys = new Set();
+        PHOTO_FILES.forEach(f => {
+            const path = "photos/" + f;
+            pics.push(path);
+            seenPhotoKeys.add("static:" + path);
+        });
+
+        function go(id) {
+            document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+            renderAll()
+        }
+
+        function addFiles(files) {
+            [...files].filter(f => f.type.startsWith("image/")).forEach(file => {
+                const key = (file.webkitRelativePath || file.name) + "|" + file.size + "|" + file.lastModified;
+                if (seenPhotoKeys.has(key)) return;
+                seenPhotoKeys.add(key);
+                pics.push(URL.createObjectURL(file));
+            });
+            renderAll();
+        }
+
+        let bookSpread = 0;
+        const PHOTOS_PER_BOOK_PAGE = 3;
+
+        function renderBookSpread(animate = false) {
+            const left = document.getElementById("bookleft");
+            const right = document.getElementById("bookright");
+            const pages = document.querySelectorAll("#book .bookpage");
+            const start = bookSpread * PHOTOS_PER_BOOK_PAGE * 2;
+            left.innerHTML = "";
+            right.innerHTML = "";
+
+            pics.slice(start, start + PHOTOS_PER_BOOK_PAGE).forEach((src, index) => {
+                const img = document.createElement("img");
+                img.src = src;
+                img.alt = "Diary memory " + (start + index + 1);
+                img.loading = "lazy";
+                img.onerror = () => img.remove();
+                left.append(img);
+            });
+
+            pics.slice(start + PHOTOS_PER_BOOK_PAGE, start + PHOTOS_PER_BOOK_PAGE * 2).forEach((src, index) => {
+                const img = document.createElement("img");
+                img.src = src;
+                img.alt = "Diary memory " + (start + PHOTOS_PER_BOOK_PAGE + index + 1);
+                img.loading = "lazy";
+                img.onerror = () => img.remove();
+                right.append(img);
+            });
+
+            const totalSpreads = Math.max(1, Math.ceil(pics.length / (PHOTOS_PER_BOOK_PAGE * 2)));
+            const firstPage = bookSpread * 2 + 1;
+            const lastPage = Math.min(firstPage + 1, Math.max(2, Math.ceil(pics.length / PHOTOS_PER_BOOK_PAGE)));
+            document.getElementById("bookStatus").textContent =
+                pics.length ? `Pages ${firstPage}–${lastPage} of ${Math.max(2, Math.ceil(pics.length / PHOTOS_PER_BOOK_PAGE))}` : "No photos yet";
+            document.getElementById("bookPrev").disabled = bookSpread === 0;
+            document.getElementById("bookNext").disabled = bookSpread >= totalSpreads - 1;
+
+            if (animate) {
+                pages.forEach(page => {
+                    page.classList.remove("flip-in", "flip-out");
+                    void page.offsetWidth;
+                    page.classList.add("flip-out");
+                });
+                setTimeout(() => {
+                    pages.forEach(page => {
+                        page.classList.remove("flip-out");
+                        page.classList.add("flip-in");
+                    });
+                    setTimeout(() => pages.forEach(page => page.classList.remove("flip-in")), 620);
+                }, 220);
+            }
+        }
+
+        function changeBookSpread(direction) {
+            const totalSpreads = Math.max(1, Math.ceil(pics.length / (PHOTOS_PER_BOOK_PAGE * 2)));
+            const next = Math.max(0, Math.min(totalSpreads - 1, bookSpread + direction));
+            if (next === bookSpread) return;
+            bookSpread = next;
+            renderBookSpread(true);
+        }
+
+        function renderAll() {
+            const ids = ["spiral", "scatter", "floatfield", "carousel3d"];
+            ids.forEach(id => document.getElementById(id).innerHTML = "");
+            if (!pics.length) return;
+            pics.forEach((src, i) => {
+                const im = document.createElement("img");
+                im.src = src;
+                im.alt = "Memory " + (i + 1);
+                im.onerror = () => im.remove();
+                let a = im.cloneNode();
+                a.src = src;
+                a.style.left = (5 + (i * 37) % 84) + "%";
+                a.style.top = (4 + (i * 23) % 75) + "%";
+                a.style.transform = `rotate(${(i%7-3)*5}deg)`;
+                document.getElementById("spiral").append(a);
+                let b = im.cloneNode();
+                b.src = src;
+                b.style.left = (3 + (i * 29) % 88) + "%";
+                b.style.top = (20 + (i * 29) % 68) + "%";
+                b.style.transform = `rotate(${(i%9-4)*6}deg)`;
+                document.getElementById("scatter").append(b);
+                let c = im.cloneNode();
+                c.src = src;
+                document.getElementById(i % 2 ? "bookright" : "bookleft").append(c);
+                let e = im.cloneNode();
+                e.src = src;
+                e.style.setProperty("--depth", `${(i%5)*18}px`);
+                document.getElementById("carousel3d").append(e);
+                let d = im.cloneNode();
+                d.src = src;
+                d.style.left = (3 + (i * 19) % 88) + "%";
+                d.style.top = (8 + (i * 27) % 78) + "%";
+                d.style.animationDelay = (i * .3) + "s";
+                d.style.setProperty("--depth", `${(i%6)*22}px`);
+                d.style.zIndex = String(1 + (i % 5));
+                document.getElementById("floatfield").append(d);
+            });
+            const total = Math.max(pics.length, 1);
+            const ringRadius = Math.min(420, Math.max(220, total * 24));
+            document.querySelectorAll("#carousel3d img").forEach((img, index) => {
+                const angle = index * 360 / total;
+                img.style.transform = `rotateY(${angle}deg) translateZ(${ringRadius}px)`;
+            });
+            bookSpread = Math.min(bookSpread, Math.max(0, Math.ceil(pics.length / 6) - 1));
+            renderBookSpread(false);
+        }
+        document.getElementById("photos").addEventListener("change", e => {
+            addFiles(e.target.files);
+            e.target.value = "";
+        });
+        document.getElementById("folderPhotos").addEventListener("change", e => {
+            addFiles(e.target.files);
+            e.target.value = "";
+        });
+
+        function setHomeFrame(inputId, previewId) {
+            const input = document.getElementById(inputId),
+                preview = document.getElementById(previewId);
+            input.addEventListener("change", e => {
+                const file = e.target.files && e.target.files[0];
+                if (!file || !file.type.startsWith("image/")) return;
+                preview.src = URL.createObjectURL(file);
+                preview.dataset.selected = "true";
+            });
+        }
+        setHomeFrame("homePhoto1", "homePreview1");
+        setHomeFrame("homePhoto2", "homePreview2");
+        // Set permanent special memory photos
+        document.getElementById("homePreview1").src =
+            "photos/divya/IMG_20261215_124237.jpg";
+
+        document.getElementById("homePreview2").src =
+            "photos/divya/IMG_20261215_124357.jpg";
+
+        document.getElementById("homePreview1").dataset.selected = "true";
+        document.getElementById("homePreview2").dataset.selected = "true";
+        const audio = document.getElementById("audio"),
+            play = document.getElementById("play");
+        // Default song stored in the project music/ folder.
+        audio.src = "music/dheema_instrumental_bgm.mp3";
+        audio.preload = "auto";
+        document.getElementById("songname").textContent = "Birthday song";
+        document.getElementById("song").addEventListener("change", e => {
+            let f = e.target.files[0];
+            if (f) {
+                audio.src = URL.createObjectURL(f);
+                document.getElementById("songname").textContent = f.name.slice(0, 18);
+            }
+        });
+        async function playSong() {
+            if (!audio.src) {
+                alert("Song file not found. Check that music/birthday-song.mp3 is inside your project folder.");
+                return
+            }
+            if (audio.paused) {
+                try {
+                    await audio.play();
+                    play.textContent = "Ⅱ"
+                } catch (e) {
+                    alert("This audio file could not be played.")
+                }
+            } else {
+                audio.pause();
+                play.textContent = "▶"
+            }
+        }
+        // Start the birthday sequence only after the visitor taps the opening button.
+        // This tap also gives the browser permission to start audio with sound.
+        const ageNumber = document.getElementById("count");
+        let birthdayStarted = false;
+
+        async function startBirthdayExperience() {
+            if (birthdayStarted) return;
+            birthdayStarted = true;
+
+            const gate = document.getElementById("surpriseGate");
+            gate.classList.add("hidden");
+
+            try {
+                await audio.play();
+                play.textContent = "Ⅱ";
+            } catch (error) {
+                // Some browsers/devices may still block playback; the music button remains available.
+                play.textContent = "▶";
+            }
+
+            ageNumber.textContent = AGE_FROM;
+            setTimeout(() => {
+                ageNumber.textContent = AGE_TO;
+                document.getElementById("ageCaption").textContent = "HAPPY BIRTHDAY! 🎉";
+                ageNumber.animate(
+                    [{
+                        transform: "scale(.75)",
+                        opacity: .2
+                    }, {
+                        transform: "scale(1.18)",
+                        opacity: 1
+                    }, {
+                        transform: "scale(1)",
+                        opacity: 1
+                    }], {
+                        duration: 950,
+                        easing: "ease-out"
+                    }
+                );
+
+                // Celebration dots/balloons when the new age appears.
+                for (let i = 0; i < 24; i++) {
+                    const b = document.createElement("span");
+                    b.textContent = ["🎈", "✨", "💖", "🎉"][i % 4];
+                    b.style.cssText = `position:fixed;left:${Math.random()*95}%;top:${65+Math.random()*25}%;font-size:${18+Math.random()*22}px;z-index:10;pointer-events:none;transition:transform 2.4s ease,opacity 2.4s ease`;
+                    document.body.append(b);
+                    requestAnimationFrame(() => {
+                        b.style.transform = `translateY(-${160+Math.random()*260}px) rotate(${Math.random()*70-35}deg)`;
+                        b.style.opacity = "0";
+                    });
+                    setTimeout(() => b.remove(), 2600);
+                }
+                setTimeout(() => go("home"), 2200);
+            }, AGE_HOLD_MS);
+        }
+
+        document.getElementById("openSurprise").addEventListener("click", startBirthdayExperience);
+    </script>
+</body>
+
+</html>
